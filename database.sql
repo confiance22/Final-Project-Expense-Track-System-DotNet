@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS expensetrack;
-USE expensetrack;
+CREATE DATABASE IF NOT EXISTS expensetracksystem;
+USE expensetracksystem;
 
 CREATE TABLE IF NOT EXISTS categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
