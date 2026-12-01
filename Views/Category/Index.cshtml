@@ -1,0 +1,102 @@
+@model ExpenseTrackSystem.Models.CategoryViewModel
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Category Management</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">@(Model.IsEdit ? "Edit Category" : "Add Category")</h5>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Category" asp-action="@(Model.IsEdit ? "Edit" : "Index")" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Category.CategoryId" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Category.CategoryName" class="form-label"></label>
+                        <input asp-for="Category.CategoryName" class="form-control" placeholder="Enter category name" />
+                        <span asp-validation-for="Category.CategoryName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <button type="submit" class="btn btn-primary">@(Model.IsEdit ? "Update Category" : "Save Category")</button>
+                    @if (Model.IsEdit)
+                    {
+                        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">Cancel Edit</a>
+                    }
+                    else
+                    {
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Category List</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Category Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Categories != null && Model.Categories.Any())
+                        {
+                            foreach (var item in Model.Categories)
+                            {
+                                <tr>
+                                    <td>@item.CategoryId</td>
+                                    <td>@item.CategoryName</td>
+                                    <td>
+                                        <a asp-controller="Category" asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-warning btn-sm">Edit</a>
+                                        <form asp-controller="Category" asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Delete this category?');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="categoryId" value="@item.CategoryId" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">No categories found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
