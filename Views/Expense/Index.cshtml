@@ -1,0 +1,140 @@
+@model ExpenseTrackSystem.Models.ExpenseViewModel
+
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Expense Management</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">@(Model.IsEdit ? "Edit Expense" : "Add Expense")</h5>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Expense" asp-action="@(Model.IsEdit ? "Edit" : "Index")" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Expense.ExpenseId" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Expense.Title" class="form-label"></label>
+                        <input asp-for="Expense.Title" class="form-control" placeholder="Enter expense title" />
+                        <span asp-validation-for="Expense.Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Expense.CategoryId" class="form-label"></label>
+                        <select asp-for="Expense.CategoryId" class="form-select">
+                            <option value="">Select Category</option>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.CategoryId">@category.CategoryName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Expense.CategoryId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Expense.Amount" class="form-label"></label>
+                        <input asp-for="Expense.Amount" class="form-control" type="number" step="0.01" min="0.01" placeholder="Enter amount" />
+                        <span asp-validation-for="Expense.Amount" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Expense.ExpenseDate" class="form-label"></label>
+                        <input asp-for="Expense.ExpenseDate" class="form-control" type="date" />
+                        <span asp-validation-for="Expense.ExpenseDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Expense.Notes" class="form-label"></label>
+                        <input asp-for="Expense.Notes" class="form-control" placeholder="Optional notes" />
+                        <span asp-validation-for="Expense.Notes" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <button type="submit" class="btn btn-primary">@(Model.IsEdit ? "Update Expense" : "Save Expense")</button>
+                    @if (Model.IsEdit)
+                    {
+                        <a asp-controller="Expense" asp-action="Index" class="btn btn-outline-secondary">Cancel Edit</a>
+                    }
+                    else
+                    {
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Expense List</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Expenses != null && Model.Expenses.Any())
+                        {
+                            foreach (var item in Model.Expenses)
+                            {
+                                <tr>
+                                    <td>@item.ExpenseId</td>
+                                    <td>@item.Title</td>
+                                    <td>@item.CategoryName</td>
+                                    <td>@item.Amount.ToString("0.00")</td>
+                                    <td>@item.ExpenseDate.ToString("yyyy-MM-dd")</td>
+                                    <td>@item.Notes</td>
+                                    <td>
+                                        <a asp-controller="Expense" asp-action="Edit" asp-route-id="@item.ExpenseId" class="btn btn-warning btn-sm">Edit</a>
+                                        <form asp-controller="Expense" asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Delete this expense?');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="expenseId" value="@item.ExpenseId" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">No expenses found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
