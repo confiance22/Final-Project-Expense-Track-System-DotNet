@@ -1,8 +1,79 @@
+@model ExpenseTrackSystem.Models.DashboardViewModel
+
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Expense Track System</h1>
-    <p>Welcome to your expense tracker.</p>
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h1 class="display-5">Expense Track System</h1>
+        <p class="text-muted">A simple web application to manage categories and track daily expenses using ASP.NET Core MVC and MySQL.</p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Total Expenses</h6>
+                    <h3>@Model.TotalExpenses</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Total Amount</h6>
+                    <h3>@Model.TotalAmount.ToString("0.00")</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Categories</h6>
+                    <h3>@Model.TotalCategories</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Recent Expenses</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentExpenses != null && Model.RecentExpenses.Any())
+                        {
+                            foreach (var item in Model.RecentExpenses)
+                            {
+                                <tr>
+                                    <td>@item.Title</td>
+                                    <td>@item.CategoryName</td>
+                                    <td>@item.Amount.ToString("0.00")</td>
+                                    <td>@item.ExpenseDate.ToString("yyyy-MM-dd")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">No expenses recorded yet.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
