@@ -10,6 +10,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     BaseDocTemplate,
     Frame,
+    Image,
     ListFlowable,
     ListItem,
     NextPageTemplate,
@@ -160,7 +161,14 @@ story = []
 # ---------------------------------------------------------------------------
 # Cover page
 # ---------------------------------------------------------------------------
-story.append(Spacer(1, 2.2 * cm))
+logo_path = os.path.join(os.path.dirname(__file__), "auca-logo.png")
+if os.path.exists(logo_path):
+    logo = Image(logo_path, width=10.0 * cm, height=10.0 * cm * 116 / 502)
+    logo.hAlign = "CENTER"
+    story.append(Spacer(1, 1.2 * cm))
+    story.append(logo)
+    story.append(Spacer(1, 1.4 * cm))
+
 story.append(Paragraph("Expense Track System", title_style))
 story.append(Paragraph("Expense Recording &amp; Management System", subtitle_style))
 
@@ -172,7 +180,7 @@ cover_rows = [
     ("Programme", "Software Engineering"),
     ("Course", "INSY 8411 \u2013 Dot Net"),
     ("Lecturer", "Mr. Ndagijimana Adonia"),
-    ("Group", "\u2014"),
+    ("Group", "Tuesday group D"),
     ("Academic Term", "2026, Semester 1"),
     ("Evaluation Date", "16 December 2026"),
 ]
