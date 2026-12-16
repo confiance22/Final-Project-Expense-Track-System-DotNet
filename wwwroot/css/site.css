@@ -11,3 +11,30 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Green theme: replace the default blue primary colour. */
+
+/* Card headers (bg-primary) */
+.bg-primary {
+  background-color: #198754 !important;
+}
+
+/* Save / Update buttons (btn-primary) */
+.btn-primary {
+  --bs-btn-bg: #198754;
+  --bs-btn-border-color: #198754;
+  --bs-btn-hover-bg: #157347;
+  --bs-btn-hover-border-color: #157347;
+  --bs-btn-active-bg: #157347;
+  --bs-btn-active-border-color: #157347;
+  --bs-btn-disabled-bg: #198754;
+  --bs-btn-disabled-border-color: #198754;
+}
+
+/* Table headers (table-primary) */
+.table-primary {
+  --bs-table-bg: #d1e7dd;
+  --bs-table-striped-bg: #c5e1d3;
+  --bs-table-color: #0f5132;
+  --bs-table-border-color: #a3cfbb;
+}
