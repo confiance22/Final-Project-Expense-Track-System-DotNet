@@ -6,8 +6,8 @@ namespace ExpenseTrackSystem.Models
     {
         public int ExpenseId { get; set; }
 
-        // Links the expense to a category.
-        [Required(ErrorMessage = "Please select a category.")]
+        // Links the expense to a category. Range(1,...) rejects the empty "0" value.
+        [Range(1, int.MaxValue, ErrorMessage = "Please select a category.")]
         [Display(Name = "Category")]
         public int CategoryId { get; set; }
 
