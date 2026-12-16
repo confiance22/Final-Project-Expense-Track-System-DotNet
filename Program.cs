@@ -1,9 +1,12 @@
+// Program.cs - this is where the web application starts.
+// It registers services and sets up the request pipeline.
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
-builder.Services.AddSession();
-builder.Services.AddScoped<ExpenseTrackSystem.Data.DbConnectionFactory>();
+// Register the services used by the app.
+builder.Services.AddControllersWithViews(); // enable MVC (controllers + views)
+builder.Services.AddSession(); // enable session (kept simple for this project)
+builder.Services.AddScoped<ExpenseTrackSystem.Data.DbConnectionFactory>(); // database connection helper
 
 var app = builder.Build();
 
@@ -22,6 +25,7 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Default route: open Home/Index when the app starts.
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
