@@ -37,6 +37,7 @@ namespace ExpenseTrackSystem.Controllers
             using var connection = connectionFactory.CreateConnection();
             await connection.OpenAsync();
 
+            // INNER JOIN brings the category name for each expense.
             string query = @"SELECT e.expense_id, e.category_id, e.title, e.amount, e.expense_date, e.notes, c.category_name
                              FROM expenses e
                              INNER JOIN categories c ON c.category_id = e.category_id
@@ -95,6 +96,7 @@ namespace ExpenseTrackSystem.Controllers
                 using var connection = connectionFactory.CreateConnection();
                 await connection.OpenAsync();
 
+                // Parameters keep the user input safe from SQL injection.
                 string query = @"INSERT INTO expenses (category_id, title, amount, expense_date, notes)
                                  VALUES (@categoryId, @title, @amount, @expenseDate, @notes)";
 

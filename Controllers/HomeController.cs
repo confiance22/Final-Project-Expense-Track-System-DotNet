@@ -17,6 +17,7 @@ namespace ExpenseTrackSystem.Controllers
                 using var connection = connectionFactory.CreateConnection();
                 await connection.OpenAsync();
 
+                // Summary numbers for the dashboard cards.
                 using (var countCommand = new MySqlCommand("SELECT COUNT(*) FROM expenses", connection))
                 {
                     viewModel.TotalExpenses = Convert.ToInt32(await countCommand.ExecuteScalarAsync());
@@ -32,6 +33,7 @@ namespace ExpenseTrackSystem.Controllers
                     viewModel.TotalCategories = Convert.ToInt32(await categoryCommand.ExecuteScalarAsync());
                 }
 
+                // Latest 5 expenses for the recent list.
                 string recentQuery = @"SELECT e.expense_id, e.category_id, e.title, e.amount, e.expense_date, e.notes, c.category_name
                                        FROM expenses e
                                        INNER JOIN categories c ON c.category_id = e.category_id
