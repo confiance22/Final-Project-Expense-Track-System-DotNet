@@ -5,10 +5,8 @@ using ExpenseTrackSystem.Models;
 
 namespace ExpenseTrackSystem.Controllers
 {
-    // Handles all category actions: list, create, edit and delete.
     public class CategoryController : Controller
     {
-        // Helper method that reads all categories from the database.
         private async Task<List<Category>> GetCategoriesAsync(DbConnectionFactory connectionFactory)
         {
             var categories = new List<Category>();
@@ -16,7 +14,6 @@ namespace ExpenseTrackSystem.Controllers
             using var connection = connectionFactory.CreateConnection();
             await connection.OpenAsync();
 
-            // Parameterized query is not needed here because there is no user input.
             string query = "SELECT category_id, category_name FROM categories ORDER BY category_name";
 
             using var command = new MySqlCommand(query, connection);
@@ -34,7 +31,6 @@ namespace ExpenseTrackSystem.Controllers
             return categories;
         }
 
-        // GET: shows the category page with the form and the table.
         [HttpGet]
         public async Task<IActionResult> Index([FromServices] DbConnectionFactory connectionFactory)
         {
@@ -46,12 +42,10 @@ namespace ExpenseTrackSystem.Controllers
             return View(viewModel);
         }
 
-        // POST: saves a new category.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(Category category, [FromServices] DbConnectionFactory connectionFactory)
         {
-            // If validation failed, show the form again with error messages.
             if (!ModelState.IsValid)
             {
                 var invalidModel = new CategoryViewModel
@@ -68,7 +62,7 @@ namespace ExpenseTrackSystem.Controllers
                 using var connection = connectionFactory.CreateConnection();
                 await connection.OpenAsync();
 
-                // @name is a parameter, so the user input is safe.
+                // @name is a parameter, so the input is safe from SQL injection.
                 string query = "INSERT INTO categories (category_name) VALUES (@name)";
 
                 using var command = new MySqlCommand(query, connection);
@@ -81,7 +75,7 @@ namespace ExpenseTrackSystem.Controllers
             }
             catch (MySqlException ex)
             {
-                // Error 1062 means the category name already exists (UNIQUE column).
+                // 1062 = duplicate name (UNIQUE column).
                 if (ex.Number == 1062)
                 {
                     ModelState.AddModelError("Category.CategoryName", "This category name already exists.");
@@ -101,7 +95,6 @@ namespace ExpenseTrackSystem.Controllers
             }
         }
 
-        // GET: loads one category into the form for editing.
         [HttpGet]
         public async Task<IActionResult> Edit(int id, [FromServices] DbConnectionFactory connectionFactory)
         {
@@ -132,7 +125,6 @@ namespace ExpenseTrackSystem.Controllers
             return View("Index", viewModel);
         }
 
-        // POST: saves the changes of an existing category.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Category category, [FromServices] DbConnectionFactory connectionFactory)
@@ -187,7 +179,6 @@ namespace ExpenseTrackSystem.Controllers
             }
         }
 
-        // POST: deletes a category.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int categoryId, [FromServices] DbConnectionFactory connectionFactory)
@@ -207,7 +198,7 @@ namespace ExpenseTrackSystem.Controllers
             }
             catch (MySqlException ex)
             {
-                // Error 1451 means the category is used by expenses (foreign key).
+                // 1451 = category is used by expenses (foreign key).
                 if (ex.Number == 1451)
                 {
                     TempData["ErrorMessage"] = "Cannot delete this category because it is used by expenses.";

@@ -1,12 +1,10 @@
 namespace ExpenseTrackSystem.Models
 {
-    // View model for the Category page.
+    // Holds the form data and the list for the Category page.
     public class CategoryViewModel
     {
-        public Category Category { get; set; } = new Category(); // form values
-
-        public List<Category> Categories { get; set; } = new List<Category>(); // table rows
-
-        public bool IsEdit { get; set; } // true when editing an existing category
+        public Category Category { get; set; } = new Category();
+        public List<Category> Categories { get; set; } = new List<Category>();
+        public bool IsEdit { get; set; }
     }
 }
