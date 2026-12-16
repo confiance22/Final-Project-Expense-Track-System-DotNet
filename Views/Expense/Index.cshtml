@@ -24,6 +24,7 @@
         <div class="card-body">
             <form asp-controller="Expense" asp-action="@(Model.IsEdit ? "Edit" : "Index")" method="post">
                 @Html.AntiForgeryToken()
+                @* Hidden id tells the controller which expense to update in edit mode. *@
                 <input type="hidden" asp-for="Expense.ExpenseId" />
 
                 <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>

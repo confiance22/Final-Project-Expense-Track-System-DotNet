@@ -24,6 +24,7 @@
         <div class="card-body">
             <form asp-controller="Category" asp-action="@(Model.IsEdit ? "Edit" : "Index")" method="post">
                 @Html.AntiForgeryToken()
+                @* Hidden id tells the controller which category to update in edit mode. *@
                 <input type="hidden" asp-for="Category.CategoryId" />
 
                 <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
