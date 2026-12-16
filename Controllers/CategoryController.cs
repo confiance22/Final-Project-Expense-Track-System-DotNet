@@ -5,6 +5,7 @@ using ExpenseTrackSystem.Models;
 
 namespace ExpenseTrackSystem.Controllers
 {
+    [SessionAuth]
     public class CategoryController : Controller
     {
         private async Task<List<Category>> GetCategoriesAsync(DbConnectionFactory connectionFactory)

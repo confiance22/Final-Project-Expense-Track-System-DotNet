@@ -6,6 +6,7 @@ using ExpenseTrackSystem.Models;
 
 namespace ExpenseTrackSystem.Controllers
 {
+    [SessionAuth]
     public class HomeController : Controller
     {
         public async Task<IActionResult> Index([FromServices] DbConnectionFactory connectionFactory)
