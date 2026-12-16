@@ -38,3 +38,14 @@ body {
   --bs-table-color: #0f5132;
   --bs-table-border-color: #a3cfbb;
 }
+
+/* Home page call-to-action banner */
+.cta-box {
+  background: linear-gradient(135deg, #198754, #0f5132);
+  color: #ffffff;
+}
+
+.cta-box .btn-light {
+  color: #0f5132;
+  font-weight: 600;
+}
